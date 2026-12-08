@@ -21,8 +21,8 @@
 		"types": ["vitest/globals", "node"],
 		"paths": {
 			"@/*": ["./src/*"],
-			"@prisma/__generated__": ["./prisma/__generated__"],
-			"@prisma/__generated__/*": ["./prisma/__generated__/*"]
+			"@prisma/__generated__": ["prisma/__generated__"],
+			"@prisma/__generated__/*": ["prisma/__generated__/*"]
 		}
 	}
 }
