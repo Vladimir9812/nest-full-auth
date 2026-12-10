@@ -28,13 +28,12 @@ export type UserMinAggregateOutputType = {
   id: string | null
   email: string | null
   password: string | null
-  display_name: string | null
+  displayName: string | null
   picture: string | null
   role: $Enums.UserRole | null
   isVerified: boolean | null
   isTwoFactorEnabled: boolean | null
   method: $Enums.AuthMethod | null
-  accountId: string | null
   createdAt: Date | null
   uodatedAt: Date | null
 }
@@ -43,13 +42,12 @@ export type UserMaxAggregateOutputType = {
   id: string | null
   email: string | null
   password: string | null
-  display_name: string | null
+  displayName: string | null
   picture: string | null
   role: $Enums.UserRole | null
   isVerified: boolean | null
   isTwoFactorEnabled: boolean | null
   method: $Enums.AuthMethod | null
-  accountId: string | null
   createdAt: Date | null
   uodatedAt: Date | null
 }
@@ -58,13 +56,12 @@ export type UserCountAggregateOutputType = {
   id: number
   email: number
   password: number
-  display_name: number
+  displayName: number
   picture: number
   role: number
   isVerified: number
   isTwoFactorEnabled: number
   method: number
-  accountId: number
   createdAt: number
   uodatedAt: number
   _all: number
@@ -75,13 +72,12 @@ export type UserMinAggregateInputType = {
   id?: true
   email?: true
   password?: true
-  display_name?: true
+  displayName?: true
   picture?: true
   role?: true
   isVerified?: true
   isTwoFactorEnabled?: true
   method?: true
-  accountId?: true
   createdAt?: true
   uodatedAt?: true
 }
@@ -90,13 +86,12 @@ export type UserMaxAggregateInputType = {
   id?: true
   email?: true
   password?: true
-  display_name?: true
+  displayName?: true
   picture?: true
   role?: true
   isVerified?: true
   isTwoFactorEnabled?: true
   method?: true
-  accountId?: true
   createdAt?: true
   uodatedAt?: true
 }
@@ -105,13 +100,12 @@ export type UserCountAggregateInputType = {
   id?: true
   email?: true
   password?: true
-  display_name?: true
+  displayName?: true
   picture?: true
   role?: true
   isVerified?: true
   isTwoFactorEnabled?: true
   method?: true
-  accountId?: true
   createdAt?: true
   uodatedAt?: true
   _all?: true
@@ -193,13 +187,12 @@ export type UserGroupByOutputType = {
   id: string
   email: string
   password: string
-  display_name: string
+  displayName: string
   picture: string | null
   role: $Enums.UserRole
   isVerified: boolean
   isTwoFactorEnabled: boolean
   method: $Enums.AuthMethod
-  accountId: string
   createdAt: Date
   uodatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -229,13 +222,12 @@ export type UserWhereInput = {
   id?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
-  display_name?: Prisma.StringFilter<"User"> | string
+  displayName?: Prisma.StringFilter<"User"> | string
   picture?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   isTwoFactorEnabled?: Prisma.BoolFilter<"User"> | boolean
   method?: Prisma.EnumAuthMethodFilter<"User"> | $Enums.AuthMethod
-  accountId?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   uodatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   accounts?: Prisma.AccountListRelationFilter
@@ -245,13 +237,12 @@ export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
-  display_name?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
   picture?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   isTwoFactorEnabled?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   uodatedAt?: Prisma.SortOrder
   accounts?: Prisma.AccountOrderByRelationAggregateInput
@@ -264,13 +255,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   password?: Prisma.StringFilter<"User"> | string
-  display_name?: Prisma.StringFilter<"User"> | string
+  displayName?: Prisma.StringFilter<"User"> | string
   picture?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   isTwoFactorEnabled?: Prisma.BoolFilter<"User"> | boolean
   method?: Prisma.EnumAuthMethodFilter<"User"> | $Enums.AuthMethod
-  accountId?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   uodatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   accounts?: Prisma.AccountListRelationFilter
@@ -280,13 +270,12 @@ export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
-  display_name?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
   picture?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   isTwoFactorEnabled?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   uodatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -301,13 +290,12 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
-  display_name?: Prisma.StringWithAggregatesFilter<"User"> | string
+  displayName?: Prisma.StringWithAggregatesFilter<"User"> | string
   picture?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   isTwoFactorEnabled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   method?: Prisma.EnumAuthMethodWithAggregatesFilter<"User"> | $Enums.AuthMethod
-  accountId?: Prisma.StringWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   uodatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -316,13 +304,12 @@ export type UserCreateInput = {
   id?: string
   email: string
   password: string
-  display_name: string
+  displayName: string
   picture?: string | null
   role?: $Enums.UserRole
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method: $Enums.AuthMethod
-  accountId: string
   createdAt?: Date | string
   uodatedAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -332,13 +319,12 @@ export type UserUncheckedCreateInput = {
   id?: string
   email: string
   password: string
-  display_name: string
+  displayName: string
   picture?: string | null
   role?: $Enums.UserRole
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method: $Enums.AuthMethod
-  accountId: string
   createdAt?: Date | string
   uodatedAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -348,13 +334,12 @@ export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
   picture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   method?: Prisma.EnumAuthMethodFieldUpdateOperationsInput | $Enums.AuthMethod
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uodatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -364,13 +349,12 @@ export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
   picture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   method?: Prisma.EnumAuthMethodFieldUpdateOperationsInput | $Enums.AuthMethod
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uodatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -380,13 +364,12 @@ export type UserCreateManyInput = {
   id?: string
   email: string
   password: string
-  display_name: string
+  displayName: string
   picture?: string | null
   role?: $Enums.UserRole
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method: $Enums.AuthMethod
-  accountId: string
   createdAt?: Date | string
   uodatedAt?: Date | string
 }
@@ -395,13 +378,12 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
   picture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   method?: Prisma.EnumAuthMethodFieldUpdateOperationsInput | $Enums.AuthMethod
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uodatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -410,13 +392,12 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
   picture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   method?: Prisma.EnumAuthMethodFieldUpdateOperationsInput | $Enums.AuthMethod
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uodatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -425,13 +406,12 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
-  display_name?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
   picture?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   isTwoFactorEnabled?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   uodatedAt?: Prisma.SortOrder
 }
@@ -440,13 +420,12 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
-  display_name?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
   picture?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   isTwoFactorEnabled?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   uodatedAt?: Prisma.SortOrder
 }
@@ -455,20 +434,19 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
-  display_name?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
   picture?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   isTwoFactorEnabled?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   uodatedAt?: Prisma.SortOrder
 }
 
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -501,10 +479,12 @@ export type UserCreateNestedOneWithoutAccountsInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
+export type UserUpdateOneWithoutAccountsNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAccountsInput, Prisma.UserUncheckedCreateWithoutAccountsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountsInput
   upsert?: Prisma.UserUpsertWithoutAccountsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
@@ -513,13 +493,12 @@ export type UserCreateWithoutAccountsInput = {
   id?: string
   email: string
   password: string
-  display_name: string
+  displayName: string
   picture?: string | null
   role?: $Enums.UserRole
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method: $Enums.AuthMethod
-  accountId: string
   createdAt?: Date | string
   uodatedAt?: Date | string
 }
@@ -528,13 +507,12 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   id?: string
   email: string
   password: string
-  display_name: string
+  displayName: string
   picture?: string | null
   role?: $Enums.UserRole
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method: $Enums.AuthMethod
-  accountId: string
   createdAt?: Date | string
   uodatedAt?: Date | string
 }
@@ -559,13 +537,12 @@ export type UserUpdateWithoutAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
   picture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   method?: Prisma.EnumAuthMethodFieldUpdateOperationsInput | $Enums.AuthMethod
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uodatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -574,13 +551,12 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  display_name?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
   picture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   method?: Prisma.EnumAuthMethodFieldUpdateOperationsInput | $Enums.AuthMethod
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uodatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -620,13 +596,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   email?: boolean
   password?: boolean
-  display_name?: boolean
+  displayName?: boolean
   picture?: boolean
   role?: boolean
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method?: boolean
-  accountId?: boolean
   createdAt?: boolean
   uodatedAt?: boolean
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
@@ -637,13 +612,12 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   email?: boolean
   password?: boolean
-  display_name?: boolean
+  displayName?: boolean
   picture?: boolean
   role?: boolean
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method?: boolean
-  accountId?: boolean
   createdAt?: boolean
   uodatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -652,13 +626,12 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   email?: boolean
   password?: boolean
-  display_name?: boolean
+  displayName?: boolean
   picture?: boolean
   role?: boolean
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method?: boolean
-  accountId?: boolean
   createdAt?: boolean
   uodatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -667,18 +640,17 @@ export type UserSelectScalar = {
   id?: boolean
   email?: boolean
   password?: boolean
-  display_name?: boolean
+  displayName?: boolean
   picture?: boolean
   role?: boolean
   isVerified?: boolean
   isTwoFactorEnabled?: boolean
   method?: boolean
-  accountId?: boolean
   createdAt?: boolean
   uodatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "display_name" | "picture" | "role" | "isVerified" | "isTwoFactorEnabled" | "method" | "accountId" | "createdAt" | "uodatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "displayName" | "picture" | "role" | "isVerified" | "isTwoFactorEnabled" | "method" | "createdAt" | "uodatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -695,13 +667,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: string
     email: string
     password: string
-    display_name: string
+    displayName: string
     picture: string | null
     role: $Enums.UserRole
     isVerified: boolean
     isTwoFactorEnabled: boolean
     method: $Enums.AuthMethod
-    accountId: string
     createdAt: Date
     uodatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1131,13 +1102,12 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
-  readonly display_name: Prisma.FieldRef<"User", 'String'>
+  readonly displayName: Prisma.FieldRef<"User", 'String'>
   readonly picture: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly isTwoFactorEnabled: Prisma.FieldRef<"User", 'Boolean'>
   readonly method: Prisma.FieldRef<"User", 'AuthMethod'>
-  readonly accountId: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly uodatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
