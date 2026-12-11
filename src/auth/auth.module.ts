@@ -4,6 +4,7 @@ import { GoogleRecaptchaModule } from '@nestlab/google-recaptcha';
 
 import { EmailConfirmationModule } from '@/auth/email-confirmation/email-confirmation.module.js';
 import { ProviderModule } from '@/auth/provider/provider.module.js';
+import { TwoFactorAuthService } from '@/auth/two-factor-auth/two-factor-auth.service.js';
 import { getProvidersConfig } from '@/config/providers.config.js';
 import { getRecaptchaConfig } from '@/config/recaptcha.config.js';
 import { MailService } from '@/libs/mail/mail.service.js';
@@ -27,7 +28,7 @@ import { AuthService } from './auth.service.js';
 		forwardRef(() => EmailConfirmationModule),
 	],
 	controllers: [AuthController],
-	providers: [AuthService, UserService, MailService],
+	providers: [AuthService, UserService, MailService, TwoFactorAuthService],
 	exports: [AuthService],
 })
 export class AuthModule {}

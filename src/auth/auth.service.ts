@@ -1,7 +1,5 @@
 import {
 	ConflictException,
-	forwardRef,
-	Inject,
 	Injectable,
 	InternalServerErrorException,
 	NotFoundException,
@@ -17,6 +15,7 @@ import { LoginDto } from '@/auth/dto/login.dto.js';
 import { RegisterDto } from '@/auth/dto/register.dto.js';
 import { EmailConfirmationService } from '@/auth/email-confirmation/email-confirmation.service.js';
 import { ProviderService } from '@/auth/provider/provider.service.js';
+import { TwoFactorAuthService } from '@/auth/two-factor-auth/two-factor-auth.service.js';
 import { PrismaService } from '@/prisma/prisma.service.js';
 import { UserService } from '@/user/user.service.js';
 
@@ -28,6 +27,7 @@ export class AuthService {
 		private readonly configService: ConfigService,
 		private readonly providerService: ProviderService,
 		private readonly emailConfirmationService: EmailConfirmationService,
+		private readonly twoFactorAuthService: TwoFactorAuthService,
 	) {}
 
 	async register(_: Request, dto: RegisterDto) {
@@ -71,6 +71,19 @@ export class AuthService {
 			await this.emailConfirmationService.sendVerificationToken(user);
 			throw new UnauthorizedException('Ваш email не подтвержден');
 		}
+
+		if (user.isTwoFactorEnabled) {
+			if (!dto.code) {
+				await this.twoFactorAuthService.sendTwoFactorToken(user);
+
+				return { message: 'Проверьте почту. Требуется код' };
+			}
+		}
+
+		await this.twoFactorAuthService.validateTwoFactorToken(
+			user.email,
+			dto.code,
+		);
 
 		return this.saveSession(req, user);
 	}
