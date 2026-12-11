@@ -13,13 +13,17 @@ import { Request, Response } from 'express';
 
 import { LoginDto } from '@/auth/dto/login.dto.js';
 import { RegisterDto } from '@/auth/dto/register.dto.js';
+import { ProviderService } from '@/auth/provider/provider.service.js';
+import { PrismaService } from '@/prisma/prisma.service.js';
 import { UserService } from '@/user/user.service.js';
 
 @Injectable()
 export class AuthService {
 	constructor(
+		private readonly prismaService: PrismaService,
 		private readonly userService: UserService,
 		private readonly configService: ConfigService,
+		private readonly providerService: ProviderService,
 	) {}
 
 	async register(req: Request, dto: RegisterDto) {
@@ -52,6 +56,50 @@ export class AuthService {
 
 		if (!isValidPassword) {
 			throw new UnauthorizedException('Неверный пароль');
+		}
+
+		return this.saveSession(req, user);
+	}
+
+	async extractProfileFromCode(req: Request, provider: string, code: string) {
+		const providerInstance = this.providerService.findByService(provider);
+		const profile = await providerInstance?.findUserByCode(code)!;
+
+		const account = await this.prismaService.account.findFirst({
+			where: {
+				id: profile?.id,
+				provider: profile?.provider,
+			},
+		});
+
+		let user = account?.userId
+			? await this.userService.findById(account.userId)
+			: null;
+
+		if (user) {
+			return this.saveSession(req, user);
+		}
+
+		user = await this.userService.create(
+			profile.email,
+			'',
+			profile.name,
+			profile?.picture,
+			AuthMethod[profile.provider.toUpperCase() as AuthMethod],
+			true,
+		);
+
+		if (!account) {
+			await this.prismaService.account.create({
+				data: {
+					userId: user.id,
+					type: 'oauth',
+					provider: profile.provider,
+					accessToken: profile.access_token,
+					refreshToken: profile.refresh_token,
+					expiresAt: profile.expires_at!,
+				},
+			});
 		}
 
 		return this.saveSession(req, user);

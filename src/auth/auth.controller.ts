@@ -1,23 +1,35 @@
 import {
+	BadRequestException,
 	Body,
 	Controller,
+	Get,
 	HttpCode,
 	HttpStatus,
+	Param,
 	Post,
+	Query,
 	Req,
 	Res,
+	UseGuards,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Recaptcha } from '@nestlab/google-recaptcha';
 import type { Request, Response } from 'express';
 
 import { LoginDto } from '@/auth/dto/login.dto.js';
 import { RegisterDto } from '@/auth/dto/register.dto.js';
+import { AuthProviderGuard } from '@/auth/guards/provider.guard.js';
+import { ProviderService } from '@/auth/provider/provider.service.js';
 
 import { AuthService } from './auth.service.js';
 
 @Controller('auth')
 export class AuthController {
-	constructor(private readonly authService: AuthService) {}
+	constructor(
+		private readonly authService: AuthService,
+		private readonly providerService: ProviderService,
+		private readonly configService: ConfigService,
+	) {}
 
 	@Recaptcha()
 	@Post('register')
@@ -31,6 +43,34 @@ export class AuthController {
 	@HttpCode(HttpStatus.OK)
 	async login(@Req() req: Request, @Body() dto: LoginDto) {
 		return this.authService.login(req, dto);
+	}
+
+	@Get('oauth/callback/:provider')
+	@HttpCode(HttpStatus.OK)
+	@UseGuards(AuthProviderGuard)
+	async callback(
+		@Req() req: Request,
+		@Res({ passthrough: true }) res: Response,
+		@Query('code') code: string,
+		@Param('provider') provider: string,
+	) {
+		if (!code) {
+			throw new BadRequestException('Не был предоставлен код для авторизации');
+		}
+
+		await this.authService.extractProfileFromCode(req, provider, code);
+
+		return res.redirect(
+			`${this.configService.getOrThrow<string>('ALLOWED_ORIGIN')}/dashboard/settings`,
+		);
+	}
+
+	@Get('oauth/connect/:provider')
+	@HttpCode(HttpStatus.OK)
+	@UseGuards(AuthProviderGuard)
+	async connect(@Param('provider') provider: string) {
+		const providerInstance = this.providerService.findByService(provider)!;
+		return { url: providerInstance.getAuthUrl() };
 	}
 
 	@Post('logout')
