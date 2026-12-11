@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 
+import { EmailConfirmationModule } from '@/auth/email-confirmation/email-confirmation.module.js';
 import { ProviderModule } from '@/auth/provider/provider.module.js';
+import { MailModule } from '@/libs/mail/mail.module.js';
 
 import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -14,6 +16,8 @@ import { UserModule } from './user/user.module.js';
 		AuthModule,
 		UserModule,
 		ProviderModule,
+		MailModule,
+		EmailConfirmationModule,
 	],
 })
 export class AppModule {}

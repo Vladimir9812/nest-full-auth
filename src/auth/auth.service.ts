@@ -1,5 +1,7 @@
 import {
 	ConflictException,
+	forwardRef,
+	Inject,
 	Injectable,
 	InternalServerErrorException,
 	NotFoundException,
@@ -13,6 +15,7 @@ import { Request, Response } from 'express';
 
 import { LoginDto } from '@/auth/dto/login.dto.js';
 import { RegisterDto } from '@/auth/dto/register.dto.js';
+import { EmailConfirmationService } from '@/auth/email-confirmation/email-confirmation.service.js';
 import { ProviderService } from '@/auth/provider/provider.service.js';
 import { PrismaService } from '@/prisma/prisma.service.js';
 import { UserService } from '@/user/user.service.js';
@@ -24,9 +27,10 @@ export class AuthService {
 		private readonly userService: UserService,
 		private readonly configService: ConfigService,
 		private readonly providerService: ProviderService,
+		private readonly emailConfirmationService: EmailConfirmationService,
 	) {}
 
-	async register(req: Request, dto: RegisterDto) {
+	async register(_: Request, dto: RegisterDto) {
 		const isExists = await this.userService.findByEmail(dto.email);
 
 		if (isExists) {
@@ -42,7 +46,12 @@ export class AuthService {
 			false,
 		);
 
-		return this.saveSession(req, newUser);
+		await this.emailConfirmationService.sendVerificationToken(newUser);
+
+		return {
+			message:
+				'Вы успешно зарегистрировались. Подтвердите email. Сообщение было отправлено',
+		};
 	}
 
 	async login(req: Request, dto: LoginDto) {
@@ -56,6 +65,11 @@ export class AuthService {
 
 		if (!isValidPassword) {
 			throw new UnauthorizedException('Неверный пароль');
+		}
+
+		if (!user.isVerified) {
+			await this.emailConfirmationService.sendVerificationToken(user);
+			throw new UnauthorizedException('Ваш email не подтвержден');
 		}
 
 		return this.saveSession(req, user);
@@ -119,7 +133,7 @@ export class AuthService {
 		});
 	}
 
-	private async saveSession(req: Request, user: User) {
+	async saveSession(req: Request, user: User) {
 		return new Promise((resolve, reject) => {
 			req.session.userId = user.id;
 

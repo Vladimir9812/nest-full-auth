@@ -23,6 +23,7 @@
 			"@/*": ["./src/*"],
 			"@prisma/__generated__": ["./prisma/__generated__"],
 			"@prisma/__generated__/*": ["./prisma/__generated__/*"]
-		}
+		},
+		"jsx": "react"
 	}
 }
